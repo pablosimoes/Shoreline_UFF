@@ -1,0 +1,49 @@
+name: testes
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# Uma execução por branch: um push novo cancela a anterior, que já não
+# interessa.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # a mais antiga que o pacote declara suportar e a mais nova em uso
+        python: ["3.10", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Python ${{ matrix.python }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Instalar o pacote com todos os extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[full]"
+
+      - name: Rodar os testes
+        # Sem rede e sem os modelos de maré: nenhum teste baixa imagem, e os
+        # cinco testes de pyTMD apenas espionam a chamada com monkeypatch,
+        # então não precisam dos NetCDF do EOT20.
+        run: pytest -q
+
+      - name: Conferir que o pacote constrói
+        run: |
+          python -m pip install build
+          python -m build
+          python -m pip install twine
+          python -m twine check dist/*

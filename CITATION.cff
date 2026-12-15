@@ -1,0 +1,89 @@
+cff-version: 1.2.0
+title: "costa_br: linha de costa por satélite a partir de catálogos STAC abertos"
+message: "Se este software for usado em trabalho acadêmico, por favor cite-o conforme abaixo."
+type: software
+authors:
+  - family-names: "Simões"
+    given-names: "Pablo Sergio Marques"
+    orcid: "https://orcid.org/0009-0007-1588-1268"
+    affiliation: "Universidade Federal Fluminense / Instituto Nacional de Pesquisas Espaciais"
+repository-code: "https://github.com/pablosimoes/Shoreline_UFF"
+abstract: >-
+  Extração da posição anual da linha de costa a partir do arquivo histórico
+  Landsat, com a maré prevista no instante exato de cada aquisição. A linha de
+  costa é definida como o contato da massa d'água com algo sólido, de modo que
+  lama, banco saturado e água turva pertencem à massa d'água. A separação entre
+  continente e massa d'água é feita por agrupamento em três ou mais classes com
+  rotulagem explícita, o que evita o deslocamento do limiar que o método de
+  Otsu de duas classes sofre em estuário com sedimento em suspensão. O contorno
+  é extraído em precisão sub-pixel. Não depende de Google Earth Engine nem de
+  conta em serviço proprietário.
+keywords:
+  - linha de costa
+  - shoreline
+  - Landsat
+  - STAC
+  - MNDWI
+  - maré
+  - sensoriamento remoto
+  - geomorfologia costeira
+  - Brasil
+license: Apache-2.0
+version: 0.2.0
+date-released: "2026-12-15"
+references:
+  - type: article
+    title: "EOT20: a global ocean tide model from multi-mission satellite altimetry"
+    authors:
+      - family-names: "Hart-Davis"
+        given-names: "Michael G."
+      - family-names: "Piccioni"
+        given-names: "Gaia"
+      - family-names: "Dettmering"
+        given-names: "Denise"
+      - family-names: "Schwatke"
+        given-names: "Christian"
+      - family-names: "Passaro"
+        given-names: "Marcello"
+      - family-names: "Seitz"
+        given-names: "Florian"
+    journal: "Earth System Science Data"
+    volume: 13
+    issue: 8
+    start: 3869
+    end: 3884
+    year: 2021
+    doi: "10.5194/essd-13-3869-2021"
+  - type: article
+    title: "Mapping Australia's dynamic coastline at mean sea level using three decades of Landsat imagery"
+    authors:
+      - family-names: "Bishop-Taylor"
+        given-names: "Robbi"
+      - family-names: "Nanson"
+        given-names: "Rachel"
+      - family-names: "Sagar"
+        given-names: "Stephen"
+      - family-names: "Lymburner"
+        given-names: "Leo"
+    journal: "Remote Sensing of Environment"
+    volume: 267
+    year: 2021
+    doi: "10.1016/j.rse.2021.112734"
+  - type: article
+    title: "Sub-pixel waterline extraction: characterising accuracy and sensitivity to indices and spectra"
+    authors:
+      - family-names: "Bishop-Taylor"
+        given-names: "Robbi"
+      - family-names: "Sagar"
+        given-names: "Stephen"
+      - family-names: "Lymburner"
+        given-names: "Leo"
+      - family-names: "Alam"
+        given-names: "Imam"
+      - family-names: "Sixsmith"
+        given-names: "Joshua"
+    journal: "Remote Sensing"
+    volume: 11
+    issue: 24
+    year: 2019
+    doi: "10.3390/rs11242984"

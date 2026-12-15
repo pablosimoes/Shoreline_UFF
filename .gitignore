@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# testes e qualidade
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ---------------------------------------------------------------- dados
+# Modelos globais de maré: gigabytes de NetCDF, baixados à parte pelo
+# usuário (EOT20 no DGFI-TUM, FES2022 no AVISO). Nunca versionar.
+tide_models/
+*.nc
+
+# Resultados de rodadas: são reproduzíveis a partir da configuração, e
+# incham o repositório rápido.
+saida/
+cache_comparacao/
+_backup_*/
+
+# Camadas vetoriais e raster geradas
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qix
+*.sbn
+*.sbx
+*.geojson
+*.kml
+*.kmz
+*.tif
+*.tiff
+
+# Cache de horário de aquisição lido do MTL: reconstruído sozinho
+cache_horas.json
+
+# ---------------------------------------------------------------- notebooks
+# Saídas de notebook versionadas deixam o diff ilegível e podem carregar
+# megabytes de imagem embutida. Limpe antes de commitar:
+#     jupyter nbconvert --clear-output --inplace *.ipynb
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# ---------------------------------------------------------------- sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------- editores
+.idea/
+*.swp
+*.swo
+*~
+# .vscode é versionado de propósito: settings.json e extensions.json do
+# projeto ajudam quem clonar. Só o estado pessoal fica de fora.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# ---------------------------------------------------------------- avulsos
+*.zip
+*.7z
+*.rar
+*.log
+
+newcode_teste.ipynb

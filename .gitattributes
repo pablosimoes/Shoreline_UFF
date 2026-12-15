@@ -1,0 +1,31 @@
+﻿# Normaliza a quebra de linha no repositorio, para o mesmo arquivo nao
+# aparecer como "todo modificado" entre Windows, Linux e Mac.
+* text=auto eol=lf
+
+*.py    text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.toml  text eol=lf
+*.cff   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.in    text eol=lf
+*.ipynb text eol=lf
+NOTICE  text eol=lf
+LICENSE text eol=lf
+
+# Arquivos .bat e .cmd do Windows EXIGEM CRLF para funcionar
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios: o Git nao deve tentar converter nada
+*.gpkg  binary
+*.nc    binary
+*.tif   binary
+*.tiff  binary
+*.png   binary
+*.jpg   binary
+*.docx  binary
+*.pdf   binary
+*.zip   binary

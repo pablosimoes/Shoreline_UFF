@@ -1,0 +1,39 @@
+costa_br — linha de costa por satélite a partir de catálogos STAC abertos
+Copyright 2026 Pablo Sergio Marques Simões
+
+Este produto inclui software desenvolvido por Pablo Sergio Marques Simões
+(Universidade Federal Fluminense / Instituto Nacional de Pesquisas
+Espaciais), ORCID 0009-0007-1588-1268.
+
+Licenciado sob a Apache License, Versão 2.0. Veja o arquivo LICENSE.
+
+--------------------------------------------------------------------------
+Origem
+
+O fluxo de processamento aqui implementado é um porte, para ambiente aberto,
+de um fluxo originalmente desenvolvido em Google Earth Engine no Laboratório
+de Geografia Física (LAGEF) da Universidade Federal Fluminense.
+
+--------------------------------------------------------------------------
+Dados de terceiros
+
+Este software LÊ dados de terceiros, mas não os redistribui. Cada fonte tem
+seus próprios termos, e cabe ao usuário observá-los:
+
+  Landsat Collection 2 Level-2
+    U.S. Geological Survey. Domínio público. Acessado via catálogos STAC do
+    Instituto Nacional de Pesquisas Espaciais (data.inpe.br) e do Microsoft
+    Planetary Computer (planetarycomputer.microsoft.com).
+
+  EOT20 — modelo global de maré oceânica
+    Hart-Davis, M. G.; Piccioni, G.; Dettmering, D.; Schwatke, C.;
+    Passaro, M.; Seitz, F. (2021). Earth System Science Data, 13, 3869–3884.
+    Distribuído pelo DGFI-TUM sob licença própria. Não acompanha este
+    software: o usuário baixa à parte.
+
+  FES2022
+    Distribuído pelo AVISO+ mediante registro. Não acompanha este software.
+
+  Constantes harmônicas de estações brasileiras
+    FEMAR, Centro de Hidrografia da Marinha (CHM/DHN) e IBGE (RMPG), quando
+    utilizadas. Não acompanham este software.

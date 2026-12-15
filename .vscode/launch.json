@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "verificar ambiente",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/verificar_ambiente.py",
+      "args": ["--tide-dir", "tide_models"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "mares (so catalogo e mare)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "costa_br.cli",
+      "args": ["mares", "--config", "guanabara.json"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "rodar (pipeline completo)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "costa_br.cli",
+      "args": ["rodar", "--config", "guanabara.json", "--verbose"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "taxas (transectos)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "costa_br.cli",
+      "args": ["taxas", "--config", "guanabara.json",
+               "--baseline", "baseline.gpkg", "--flip"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "monte carlo (ganho estatistico)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/validation/monte_carlo_ganho.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "_leia_isto": [
+    "MODELO VAZIO. Os valores abaixo são placeholders e NÃO são constantes",
+    "harmônicas reais: preencha com os dados da estação do seu sítio antes de",
+    "usar. Entregar números inventados aqui seria pior que não ter arquivo.",
+    "",
+    "Onde obter constantes harmônicas de estações brasileiras:",
+    "  FEMAR  — Catálogo de Estações Maregráficas Brasileiras, disponível",
+    "           online, com amplitude e fase das componentes por estação.",
+    "  CHM/DHN — Centro de Hidrografia da Marinha: previsões, estações",
+    "           maregráficas e constantes harmônicas pelo BNDO.",
+    "  IBGE   — Rede Maregráfica Permanente para Geodésia (RMPG): séries de",
+    "           nível do mar e previsão de maré das estações próprias.",
+    "",
+    "Dois cuidados no preenchimento:",
+    "  1. 'phase' deve ser o ATRASO EM RELAÇÃO A GREENWICH (kappa), em graus.",
+    "     Catálogos que publicam fase local precisam de conversão.",
+    "  2. 'z0' é a altura do NÍVEL MÉDIO sobre o NÍVEL DE REDUÇÃO, em metros.",
+    "     É o que permite converter limiares de tábua de maré (que estão sobre",
+    "     o NR) para o datum do modelo (sobre o NMM). Sem o z0 correto, a",
+    "     janela de maré fica deslocada e todas as linhas saem enviesadas."
+  ],
+  "exemplo_a_substituir": {
+    "name": "SUBSTITUA pelo nome da estação",
+    "longitude": -43.1700,
+    "latitude": -22.8970,
+    "z0": 0.0,
+    "source": "SUBSTITUA pela fonte (ex.: FEMAR, estação nº ...)",
+    "constituents": {
+      "M2": [0.0, 0.0],
+      "S2": [0.0, 0.0],
+      "N2": [0.0, 0.0],
+      "K2": [0.0, 0.0],
+      "K1": [0.0, 0.0],
+      "O1": [0.0, 0.0],
+      "P1": [0.0, 0.0],
+      "Q1": [0.0, 0.0],
+      "M4": [0.0, 0.0],
+      "MS4": [0.0, 0.0]
+    }
+  }
+}

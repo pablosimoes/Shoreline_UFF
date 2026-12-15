@@ -1,0 +1,20 @@
+{
+  "name": "saoluis",
+  "bbox": [-44.32, -2.53, -44.18, -2.41],
+  "year_start": 2013,
+  "year_end": 2026,
+  "backend": "mpc",
+  "resolution": 30.0,
+  "max_cloud_scene": 80.0,
+  "max_cloud_roi": 0.40,
+  "tide_model": "EOT20",
+  "tide_directory": "tide_models",
+  "tide_central_fraction": 0.25,
+  "tide_target": 0.0,
+  "threshold_method": "otsu",
+  "min_waterbody_area": 2250000.0,
+  "min_island_area": 810000.0,
+  "min_scenes_per_year": 3,
+  "selection": "median",
+  "output_dir": "saida/saoluis_2013_2026"
+}

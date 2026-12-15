@@ -1,0 +1,15 @@
+# O wheel leva so o pacote. O sdist deve levar tambem o que documenta e
+# licencia o projeto, para quem baixar o .tar.gz do PyPI ter tudo.
+include LICENSE
+include NOTICE
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include requirements.txt
+recursive-include data *.json
+# nada do que nao e fonte
+prune tide_models
+prune saida
+prune cache_comparacao
+prune .github
+global-exclude *.py[cod] __pycache__/* *.gpkg *.nc

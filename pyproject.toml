@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "costa-br"
+version = "0.2.0"
+description = "Linha de costa por satelite a partir de catalogos STAC abertos, sem Earth Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+  "linha de costa", "shoreline", "coastal", "landsat", "stac",
+  "mndwi", "mare", "tide", "sensoriamento remoto", "remote sensing",
+  "geoprocessamento", "brasil",
+]
+authors = [
+  { name = "Pablo Sergio Marques Simoes" },
+]
+maintainers = [
+  { name = "Pablo Sergio Marques Simoes" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "scikit-image>=0.21",
+  "rasterio>=1.3",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+  "pyproj>=3.5",
+  "pystac-client>=0.7",
+]
+
+[project.optional-dependencies]
+tides = ["pyTMD>=2.1", "h5py>=3.8"]
+mpc = ["planetary-computer>=1.0"]
+# k-medias multi-atributo (threshold_method="kmeans"). O metodo padrao,
+# "multiotsu", nao precisa disto: ele usa o scikit-image, que ja e obrigatorio.
+kmeans = ["scikit-learn>=1.3"]
+# uso interativo em notebook: costa_br.interativo e costa_br.graficos
+notebook = ["matplotlib>=3.7", "ipywidgets>=8.0", "ipyleaflet>=0.17"]
+dev = ["pytest>=7.0"]
+# tudo, para rodar o notebook de comparacao de metodos
+full = [
+  "pyTMD>=2.1", "h5py>=3.8", "planetary-computer>=1.0",
+  "scikit-learn>=1.3", "matplotlib>=3.7", "ipywidgets>=8.0",
+  "ipyleaflet>=0.17", "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/pablosimoes/Shoreline_UFF"
+Repository = "https://github.com/pablosimoes/Shoreline_UFF"
+Issues = "https://github.com/pablosimoes/Shoreline_UFF/issues"
+Changelog = "https://github.com/pablosimoes/Shoreline_UFF/blob/main/CHANGELOG.md"
+
+[project.scripts]
+costa-br = "costa_br.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["costa_br*"]
+
+[tool.pytest.ini_options]
+# Sem isto o pytest varre a raiz inteira. Qualquer copia de um arquivo de
+# teste em outra pasta (backup, worktree, pasta de entrega) vira o MESMO
+# nome de modulo, porque tests/ nao tem __init__.py, e a coleta morre com
+#   import file mismatch: imported module 'test_x' has this __file__ ...
+# testpaths resolve o caso comum (rodar "pytest" sem argumento);
+# norecursedirs protege tambem quem rodar "pytest ." explicitamente;
+# o import-mode=importlib remove a causa raiz dessa classe de erro.
+addopts = ["--import-mode=importlib"]
+testpaths = ["tests"]
+norecursedirs = [
+  # padroes do pytest, repetidos porque esta chave SUBSTITUI o padrao
+  "*.egg", ".*", "build", "dist", "node_modules", "venv",
+  # nossos
+  "_backup_*",        # backups do script de copia
+  "cache_comparacao", # cache do comparar_metodos.ipynb
+  "saida",            # resultados das rodadas
+  "tide_models",      # NetCDF dos modelos de mare, pasta grande
+]
+filterwarnings = [
+  # os testes desenham com o backend Agg, que nao tem janela; plt.show() avisa
+  # disso em toda figura. E ruido do ambiente de teste, nao do codigo.
+  "ignore:FigureCanvasAgg is non-interactive:UserWarning",
+  # o ipyleaflet depreciou add_layer/add_control em favor de add; trocar exige
+  # subir a versao minima do ipyleaflet, o que nao vale a pena agora
+  "ignore:add_layer is deprecated:DeprecationWarning",
+  "ignore:add_control is deprecated:DeprecationWarning",
+  # o proprio teste do shapefile verifica que o truncamento e avisado por nos
+  "ignore:Column names longer than 10 characters:UserWarning",
+  "ignore:Normalized/laundered field name:RuntimeWarning",
+]

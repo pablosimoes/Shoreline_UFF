@@ -1,0 +1,31 @@
+# obrigatorios
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+scikit-image>=0.21
+rasterio>=1.3
+geopandas>=0.14
+shapely>=2.0
+pyproj>=3.5
+pystac-client>=0.7
+
+# mare: modelo global. Sem isto, so o motor de constantes harmonicas locais.
+pyTMD>=3.0
+# h5py NAO e dependencia obrigatoria do pyTMD nem do xarray, mas sem ele o
+# backend h5netcdf nao abre os NetCDF do EOT20/FES e a previsao de mare
+# falha com "No module named 'h5py', backend not available".
+h5py>=3.8
+
+# opcionais
+planetary-computer>=1.0   # backend 'mpc'
+matplotlib>=3.7           # graficos
+pytest>=7.0               # testes
+
+# k-medias multi-atributo: threshold_method="kmeans".
+# NAO e preciso para o metodo padrao ("multiotsu"), que usa so o scikit-image.
+# E preciso para o notebook comparar_metodos.ipynb, que compara os tres.
+scikit-learn>=1.3
+
+# uso interativo em notebook (costa_br.interativo)
+ipywidgets>=8.0           # formulario de entradas
+ipyleaflet>=0.17          # mapa para desenhar a area e ver as linhas

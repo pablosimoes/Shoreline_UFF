@@ -1,4 +1,4 @@
-﻿# Normaliza a quebra de linha no repositorio, para o mesmo arquivo nao
+# Normaliza a quebra de linha no repositorio, para o mesmo arquivo nao
 # aparecer como "todo modificado" entre Windows, Linux e Mac.
 * text=auto eol=lf
 
